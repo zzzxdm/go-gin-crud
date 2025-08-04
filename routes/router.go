@@ -15,6 +15,9 @@ func SetupRouter() *gin.Engine {
 	defGroup := r.Group("/")
 	{
 		defGroup.GET("/hello", controllers.HelloWorld)
+		defGroup.GET("/redis/set", controllers.RedisSet)
+		defGroup.GET("/redis/get", controllers.RedisGet)
+		defGroup.GET("/redis/del", controllers.RedisDel)
 	}
 
 	userGroup := r.Group("/users")

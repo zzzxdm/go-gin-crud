@@ -7,7 +7,7 @@ import (
 	"net/http"
 )
 
-// GetUsers godoc
+// HelloWorld godoc
 // @Summary 测试接口
 // @Description 测试接口
 // @Tags default

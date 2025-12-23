@@ -35,7 +35,6 @@ func loadRedisConfig() RedisConfig {
 // 初始化 Redis 客户端
 func InitRedis() {
 	config := loadRedisConfig()
-
 	rdb := redis.NewClient(&redis.Options{
 		Addr:         config.Addr,
 		Password:     config.Password,
@@ -46,7 +45,6 @@ func InitRedis() {
 		ReadTimeout:  3 * time.Second,
 		WriteTimeout: 3 * time.Second,
 	})
-
 	// 测试连接
 	if err := rdb.Ping(ctx).Err(); err != nil {
 		log.Fatalf("Redis连接失败: %v", err)

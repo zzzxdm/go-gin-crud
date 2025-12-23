@@ -89,17 +89,14 @@ func UpdateUser(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
 		return
 	}
-
 	var input models.User
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-
 	user.Name = input.Name
 	user.Email = input.Email
 	database.DB.Save(&user)
-
 	c.JSON(http.StatusOK, user)
 }
 
@@ -119,7 +116,6 @@ func DeleteUser(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
 		return
 	}
-
 	database.DB.Delete(&user)
 	c.JSON(http.StatusOK, gin.H{"message": "User deleted"})
 }

@@ -14,7 +14,6 @@ func InitDB() {
 	if err != nil {
 		panic("failed to connect database")
 	}
-
 	db.AutoMigrate(&models.User{})
 	DB = db
 }

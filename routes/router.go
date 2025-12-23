@@ -11,7 +11,6 @@ import (
 func SetupRouter() *gin.Engine {
 	r := gin.Default()
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
-
 	defGroup := r.Group("/")
 	{
 		defGroup.GET("/hello", controllers.HelloWorld)
@@ -19,7 +18,6 @@ func SetupRouter() *gin.Engine {
 		defGroup.GET("/redis/get", controllers.RedisGet)
 		defGroup.GET("/redis/del", controllers.RedisDel)
 	}
-
 	userGroup := r.Group("/users")
 	{
 		userGroup.GET("", controllers.GetUsers)
@@ -28,6 +26,5 @@ func SetupRouter() *gin.Engine {
 		userGroup.PUT("/:id", controllers.UpdateUser)
 		userGroup.DELETE("/:id", controllers.DeleteUser)
 	}
-
 	return r
 }

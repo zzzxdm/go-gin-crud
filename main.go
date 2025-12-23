@@ -15,7 +15,6 @@ func initConfig() {
 	//viper.SetConfigName("app")    // 不含扩展名
 	//viper.SetConfigType("yml")
 	viper.SetConfigFile("conf/app.yml")
-
 	err := viper.ReadInConfig()
 	if err != nil {
 		log.Fatalf("读取配置文件失败: %v", err)
